@@ -67,6 +67,7 @@ The following table lists the configurable parameters of the Portainer chart and
 | `localMgmt` | Enables or disables the creation of SA, Roles in local cluster where Portainer runs, only change when you don't need to manage the local cluster through this Portainer instance  | `true` |
 | `service.type` | Service Type for the main Portainer Service; ClusterIP, NodePort and LoadBalancer | `LoadBalancer` |
 | `service.httpPort` | HTTP port for accessing Portainer Web | `9000` |
+| `service.httpsPort` | HTTPS port for accessing Portainer Web | `9443` |
 | `service.httpNodePort` | Static NodePort for accessing Portainer Web. Specify only if the type is NodePort | `30777` |
 | `service.edgePort` | TCP port for accessing Portainer Edge | `8000` |
 | `service.edgeNodePort` | Static NodePort for accessing Portainer Edge. Specify only if the type is NodePort | `30776` |
@@ -77,7 +78,7 @@ The following table lists the configurable parameters of the Portainer chart and
 | `ingress.annotations` | Annotations to add to the ingress. For instane, `kubernetes.io/ingress.class: nginx` | `{}` |
 | `ingress.hosts.host` | URL for Portainer Web. For instance, `portainer.example.io` | `nil` |
 | `ingress.hosts.paths.path` | Path for the Portainer Web. | `/` |
-| `ingress.hosts.paths.port` | Port for the Portainer Web. | `9000` |
+| `ingress.hosts.paths.port` | Backend Service port for the path. Set it to override the default for that path. | `service.httpPort`, or `service.httpsPort` when `tls.force` is `true` |
 | `ingress.tls` | TLS support on ingress. Must create a secret with TLS certificates in advance | `[]` |
 | `resources` | Portainer resource requests and limits | `{}` |
 | `tls.force` | Force Portainer to be configured to use TLS only | `false` |
