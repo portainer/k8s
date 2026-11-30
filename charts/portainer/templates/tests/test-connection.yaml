@@ -13,6 +13,10 @@ spec:
     - name: wget
       image: busybox
       command: ['wget']
+      {{- if .Values.tls.force }}
+      args: ['--no-check-certificate', 'https://{{ include "portainer.fullname" . }}:{{ .Values.service.httpsPort }}']
+      {{- else }}
       args: ['{{ include "portainer.fullname" . }}:{{ .Values.service.httpPort }}']
+      {{- end }}
   restartPolicy: Never
 {{ end }}

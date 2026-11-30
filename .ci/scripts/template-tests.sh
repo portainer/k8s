@@ -51,6 +51,23 @@ out=$(helm template portainer "$CHART" --set tls.force=true)
 check  "tls.force: --http-disabled arg"    "\-\-http-disabled"  "$out"
 absent "tls.force: no containerPort 9000"  "containerPort: 9000" "$out"
 
+# The connection hook must use the port exposed by the Service.
+out=$(helm template portainer "$CHART" --set service.type=ClusterIP)
+check "connection hook: HTTP by default" "args: .*portainer:9000'" "$out"
+check "connection hook: HTTP Service port" "port: 9000$" "$out"
+
+out=$(helm template portainer "$CHART" --set service.type=ClusterIP,tls.force=true)
+check "connection hook: HTTPS with forced TLS" "args: .*https://portainer:9443'" "$out"
+check "connection hook: HTTPS Service port" "port: 9443$" "$out"
+check "connection hook: allow self-signed TLS" "args: .*'--no-check-certificate'" "$out"
+
+out=$(helm template portainer "$CHART" --set service.type=ClusterIP,tls.force=true,service.httpsPort=10443)
+check "connection hook: custom HTTPS port" "args: .*https://portainer:10443'" "$out"
+check "connection hook: custom HTTPS Service port" "port: 10443$" "$out"
+
+out=$(helm template portainer "$CHART" --set disableTest=true,tls.force=true)
+absent "connection hook: disabled" "helm.sh/hook.*test" "$out"
+
 # tls.existingSecret: cert args and volume mount
 out=$(helm template portainer "$CHART" --set tls.existingSecret=my-tls)
 check "tls.existingSecret: --tlscert arg"     "\-\-tlscert=/certs/tls.crt" "$out"
