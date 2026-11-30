@@ -3,6 +3,24 @@ entries:
   portainer:
   - apiVersion: v2
     appVersion: ce-latest-ee-2.45.4
+    created: "2026-11-30T05:14:33.281781076Z"
+    description: Helm chart used to deploy the Portainer for Kubernetes
+    digest: 24e6ca4c8966dc31f95237514d2756821612e7538b523851c3fc977270cefcb8
+    home: https://www.portainer.io
+    icon: https://github.com/portainer/portainer/raw/HEAD/app/assets/ico/apple-touch-icon.png
+    maintainers:
+    - email: platform-team@portainer.io
+      name: Portainer
+      url: https://www.portainer.io
+    name: portainer
+    sources:
+    - https://github.com/portainer/k8s
+    type: application
+    urls:
+    - https://github.com/portainer/k8s/releases/download/portainer-245.4.1/portainer-245.4.1.tgz
+    version: 245.4.1
+  - apiVersion: v2
+    appVersion: ce-latest-ee-2.45.4
     created: "2026-11-19T01:53:56.337840633Z"
     description: Helm chart used to deploy the Portainer for Kubernetes
     digest: 6c5bc4aa97394a5734be0ef53ea9f0024520b7dc20de2e98df273a07b1994979
@@ -1711,4 +1729,4 @@ entries:
     urls:
     - https://github.com/portainer/charts/releases/download/portainer-0.0.1-fp1/portainer-0.0.1-fp1.tgz
     version: 0.0.1-fp1
-generated: "2026-11-19T01:53:56.338136366Z"
+generated: "2026-11-30T05:14:33.282042153Z"
